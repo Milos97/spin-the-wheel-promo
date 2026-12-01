@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050811;
+  --foreground: #f8fafc;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-outfit);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+/* Marquee bulb animations */
+@keyframes stwBulbPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.stw-bulb-idle-a {
+  animation: stwBulbPulse 1.8s ease-in-out infinite;
+}
+
+.stw-bulb-idle-b {
+  animation: stwBulbPulse 1.8s ease-in-out 0.9s infinite;
+}
+
+.stw-bulb-fast-a {
+  animation: stwBulbPulse 0.36s ease-in-out infinite;
+}
+
+.stw-bulb-fast-b {
+  animation: stwBulbPulse 0.36s ease-in-out 0.18s infinite;
+}
+
+@keyframes stwRevealEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.stw-reveal-enter {
+  animation: stwRevealEnter 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stw-bulb-idle-a,
+  .stw-bulb-idle-b,
+  .stw-bulb-fast-a,
+  .stw-bulb-fast-b,
+  .stw-reveal-enter {
+    animation: none;
+  }
 }
